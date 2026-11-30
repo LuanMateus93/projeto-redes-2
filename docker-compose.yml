@@ -1,0 +1,156 @@
+name: lab-servicos
+
+# =====================================================================
+# Laboratório de Serviços de Rede — estado final (Labs 1 a 4)
+#
+#   Container       Função                        IP na labnet
+#   lab-portainer   Interface de gerenciamento    172.30.0.50
+#   lab-cliente     Cliente de diagnóstico        172.30.0.100
+#   lab-dns         DNS (BIND9)                   172.30.0.10
+#   lab-web         Web (Nginx) + proxy reverso   172.30.0.20
+#   lab-api         Backend do proxy reverso      172.30.0.21
+#   lab-ftp         FTP / FTPS (vsftpd)           172.30.0.30
+#   lab-sftp        SFTP / SCP (OpenSSH)          172.30.0.31
+# =====================================================================
+
+services:
+  # ---------- Interface de gerenciamento (Portainer) ----------
+  portainer:
+    image: portainer/portainer-ce:lts
+    container_name: lab-portainer
+    command: -H unix:///var/run/docker.sock
+    ports:
+      - "9443:9443"   # HTTPS (interface web)
+      - "9000:9000"   # HTTP  (interface web)
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.50
+    restart: unless-stopped
+
+  # ---------- Cliente de diagnóstico (netshoot) ----------
+  # Resolvedor: primeiro o BIND9 do lab (zona angelcorp.com.br),
+  # depois um DNS público para nomes da internet (apk add, etc.).
+  cliente:
+    build:
+      context: ./cliente
+      dockerfile: Dockerfile
+    image: lab-cliente:local
+    container_name: lab-cliente
+    dns:
+      - 172.30.0.10
+      - 1.1.1.1
+    stdin_open: true   # mantém o terminal interativo ativo
+    tty: true
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.100
+    restart: unless-stopped
+
+  # ---------- Servidor DNS (BIND9) ----------
+  dns:
+    image: internetsystemsconsortium/bind9:9.18
+    container_name: lab-dns
+    ports:
+      - "5354:53/tcp"
+      - "5354:53/udp"
+    volumes:
+      - ./dns:/etc/bind:ro
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.10
+    restart: unless-stopped
+
+  # ---------- Servidor web (Nginx) ----------
+  web:
+    image: nginx:1.27-alpine
+    container_name: lab-web
+    ports:
+      - "8080:80"     # HTTP  -> redireciona para HTTPS / srvintra2
+      - "8443:443"    # HTTPS -> site oficial
+      - "8081:8080"   # srvintra1 (porta não padrão)
+    volumes:
+      - ./web/conf.d:/etc/nginx/conf.d:ro
+      - ./web/certs:/etc/nginx/certs:ro
+      - ./web/html:/usr/share/nginx/html:ro
+      - ./ftp/data/uploads:/var/www/uploads:ro
+      - ./web/logs:/var/log/nginx
+    dns:
+      - 172.30.0.10
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.20
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  # ---------- Backend do proxy reverso ----------
+  # Sem "ports": só é alcançável de dentro da labnet (via proxy).
+  api:
+    image: nginx:1.27-alpine
+    container_name: lab-api
+    volumes:
+      - ./web/api:/usr/share/nginx/html:ro
+    dns:
+      - 172.30.0.10
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.21
+    restart: unless-stopped
+
+  # ---------- Servidor FTP / FTPS ----------
+  ftp:
+    build:
+      context: ./ftp
+      dockerfile: Dockerfile.vsftpd
+    image: lab-ftp:local
+    container_name: lab-ftp
+    # init: true -> um init mínimo (tini) vira o PID 1 e adota os processos
+    # órfãos das sessões. Sem isso o vsftpd (PID 1) recebe SIGCHLD de um PID
+    # que não conhece e cai com segfault (exit 139) após a 1ª sessão.
+    init: true
+    ports:
+      - "2121:21"
+      - "30000-30005:30000-30005"
+    volumes:
+      - ./ftp/vsftpd.conf:/etc/vsftpd/vsftpd.conf:ro
+      - ./ftp/certs:/etc/ssl/private:ro
+      - ./ftp/data:/home/aluno
+    dns:
+      - 172.30.0.10
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.30
+    restart: unless-stopped
+
+  # ---------- Servidor SFTP / SCP ----------
+  sftp:
+    build:
+      context: ./ftp
+      dockerfile: Dockerfile.sftp
+    image: lab-sftp:local
+    container_name: lab-sftp
+    ports:
+      - "2222:22"
+    volumes:
+      - ./ftp/data:/home/aluno
+    dns:
+      - 172.30.0.10
+    networks:
+      labnet:
+        ipv4_address: 172.30.0.31
+    restart: unless-stopped
+
+volumes:
+  portainer_data:
+
+# Rede fixa do laboratório
+networks:
+  labnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1

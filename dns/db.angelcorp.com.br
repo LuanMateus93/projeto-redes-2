@@ -1,0 +1,52 @@
+$TTL 3600
+$ORIGIN angelcorp.com.br.
+
+@               IN SOA  dns.angelcorp.com.br. admin.angelcorp.com.br. (
+                        2026112801 ; serial (AAAAMMDDnn) - aumente a cada edição
+                        3600       ; refresh
+                        900        ; retry
+                        604800     ; expire
+                        3600       ; negative TTL
+                        )
+
+@               IN NS   dns.angelcorp.com.br.
+@               IN MX   10 smtp.angelcorp.com.br.
+
+; ---------- Desafio DNS 1: SPF (só o MX pode enviar e-mail) ----------
+@               IN TXT  "v=spf1 mx -all"
+
+; ---------- Infraestrutura ----------
+dns             IN A    172.30.0.10
+                IN AAAA 2001:db8:30::10
+
+portainer       IN A    172.30.0.50
+cliente         IN A    172.30.0.100 
+
+; ---------- Serviços de aplicação ----------
+www             IN A    172.30.0.20
+                IN AAAA 2001:db8:30::20
+
+smtp            IN A    172.30.0.25
+                IN AAAA 2001:db8:30::25
+
+imap            IN A    172.30.0.26
+                IN AAAA 2001:db8:30::26
+
+; ---------- Servidores de arquivos (Lab 4) ----------
+ftp             IN A    172.30.0.30
+                IN AAAA 2001:db8:30::30
+
+sftp            IN A    172.30.0.31
+                IN AAAA 2001:db8:30::31
+
+; ---------- Servidores da intranet ----------
+; Lab 3: os dois nomes são virtual hosts do mesmo Nginx (172.30.0.20)
+srvintra1       IN A    172.30.0.20
+                IN AAAA 2001:db8:30::20
+
+srvintra2       IN A    172.30.0.20
+                IN AAAA 2001:db8:30::20
+
+; ---------- Apelidos ----------
+portal          IN CNAME www.angelcorp.com.br.
+mail            IN CNAME smtp.angelcorp.com.br.   ; Desafio DNS 2

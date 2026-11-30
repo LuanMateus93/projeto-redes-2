@@ -1,0 +1,8 @@
+# Os arquivos de configuração são montados em containers Linux:
+# com CRLF, o bash, o vsftpd e o BIND podem quebrar. Força LF em qualquer máquina.
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.mp4 binary

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cartão de gravação — Vídeo Final</title>
+<style>
+  @page { size: A4; margin: 11mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 13.5pt;
+    line-height: 1.32;
+    color: #000;
+    background: #fff;
+    margin: 0 auto;
+    max-width: 190mm;
+  }
+  .pagina { page-break-after: always; break-after: page; padding-top: 2mm; }
+  .pagina:last-child { page-break-after: auto; break-after: auto; }
+  h1 {
+    font-size: 19pt; margin: 0 0 2mm; padding-bottom: 1.5mm;
+    border-bottom: 3px solid #000; display: flex; justify-content: space-between;
+  }
+  h1 small { font-size: 13pt; font-weight: 600; }
+  .lembrete { font-size: 11.5pt; margin: 0 0 3mm; }
+  h2 { font-size: 15pt; margin: 3.5mm 0 1mm; }
+  .fala { margin: 0.5mm 0 1mm; }
+  .onde { font-weight: 700; font-size: 11pt; letter-spacing: .3px; margin: 1.6mm 0 0.3mm; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 11.5pt; line-height: 1.28;
+    margin: 0 0 0.8mm; padding: 1mm 2mm;
+    border-left: 3px solid #000; background: #f2f2f2;
+    white-space: pre-wrap; word-break: break-word;
+  }
+  .aviso { font-size: 12pt; margin: 0.8mm 0; }
+  .aviso b { border: 1.5px solid #000; padding: 0 1.5mm; margin-right: 1mm; }
+  ul.perg { list-style: none; padding: 0; margin: 1mm 0 0;
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.6mm 6mm; }
+  ul.perg li { font-size: 14pt; }
+  ul.perg li b { display: inline-block; min-width: 11mm; }
+  .box { display: inline-block; width: 3.6mm; height: 3.6mm; border: 1.5px solid #000;
+         margin-right: 1.5mm; vertical-align: -0.4mm; }
+  .chave::before { content: "🔑 "; }
+  .corte {
+    margin-top: 4mm; padding: 2mm 3mm; border: 2px dashed #000;
+    font-size: 12.5pt;
+  }
+  .corte strong { font-size: 13.5pt; }
+  .tempo { float: right; font-size: 12.5pt; font-weight: 700; border: 2px solid #000;
+           padding: 0 2.5mm; margin-top: 0.3mm; }
+  .fala .box { margin-left: 1mm; }
+  /* Tomada C tem mais comandos: espaçamento menor para caber em 1 página */
+  .compacta h2 { margin: 2mm 0 0.5mm; font-size: 14pt; }
+  .compacta .onde { margin: 1mm 0 0.2mm; }
+  .compacta pre { font-size: 11pt; line-height: 1.22; padding: 0.8mm 2mm; }
+  .compacta .aviso, .compacta .fala { margin: 0.4mm 0; }
+  .compacta .corte { margin-top: 2.5mm; }
+</style>
+</head>
+<body>
+
+<!-- ======================= TOMADA A ======================= -->
+<section class="pagina compacta">
+  <h1>TOMADA A <small>Blocos 1 · 2 · 3 · máx. 11 min</small></h1>
+  <p class="lembrete">Dizer <b>"Pergunta N:"</b> · falar enquanto digita · digitar tudo · <b>nunca cd: tudo na raiz</b> · 1 frase por item · PowerShell: sempre <b>curl.exe</b></p>
+
+  <h2>B1 · Identificação <span class="tempo">até 1:30</span></h2>
+  <p class="fala">Nome · matrícula · turma · <b>Sense · Windows 11 · Docker Desktop</b> · relógio · <b>Select-String = grep · dir = ls</b></p>
+  <div class="onde">POWERSHELL</div>
+<pre>hostname
+whoami
+docker compose ps
+dir docker-compose.yml, dns, web\conf.d, ftp</pre>
+
+  <h2>B2 · Arquitetura <span class="tempo">até 4:00</span></h2>
+  <p class="fala">7 papéis (1 frase cada) · IP fixo · api escondida · 5354 = ICS</p>
+  <p class="fala"><span class="box"></span><b>P1</b> IP sim · nome não</p>
+
+  <h2>B3 · DNS: arquivos <span class="tempo">até 6:30</span></h2>
+  <p class="fala"><b>named.conf:</b> recursion · transfer · dnssec</p>
+  <p class="fala"><b>zona:</b> SOA/serial · NS · MX · A/AAAA · ponto · CNAME → <span class="box"></span><b>P3</b> zona recusada</p>
+  <p class="fala"><b>reversa:</b> último octeto → <span class="box"></span><b>P2</b> IP invertido</p>
+
+  <h2>B3 · consultas <span class="tempo">até 8:00</span></h2>
+  <div class="onde">LAB-CLIENTE</div>
+<pre>nslookup www.angelcorp.com.br 172.30.0.10
+nslookup portal.angelcorp.com.br 172.30.0.10
+nslookup 172.30.0.25 172.30.0.10
+dig AAAA smtp.angelcorp.com.br @172.30.0.10
+nslookup naoexiste.angelcorp.com.br 172.30.0.10</pre>
+  <p class="fala">no NXDOMAIN → <span class="box"></span><b>P5</b> não existe, autoridade <span class="box"></span><b>P4</b> direto × resolvedor</p>
+
+  <h2>B3 · chave e edição ao vivo <span class="tempo">até 11:00</span></h2>
+  <div class="onde chave">POWERSHELL</div>
+<pre>dir dns\rndc.key
+docker exec lab-dns rndc status
+docker exec lab-dns rndc zonestatus angelcorp.com.br | Select-String serial</pre>
+  <p class="fala"><span class="box"></span><b>P6</b> segredo = controle</p>
+  <div class="onde">VS CODE → serial = DATA DE HOJE (AAAAMMDD01) · cliente IN A 172.30.0.100</div>
+  <div class="onde">POWERSHELL</div>
+<pre>docker exec lab-dns rndc reload
+docker exec lab-dns rndc zonestatus angelcorp.com.br | Select-String "last loaded"</pre>
+  <div class="onde">LAB-CLIENTE</div>
+<pre>nslookup cliente.angelcorp.com.br 172.30.0.10</pre>
+  <p class="aviso"><b>!</b> "last <u>loaded</u>", não "modified" · GMT = +3 h</p>
+
+  <div class="corte"><strong>✂ CORTE 1</strong> — clear · abrir www.conf · fechar abas · virar a folha</div>
+</section>
+
+<!-- ======================= TOMADA B ======================= -->
+<section class="pagina compacta">
+  <h1>TOMADA B <small>Bloco 4 · Web · máx. 6:30</small></h1>
+
+  <h2>Arquivo www.conf <span class="tempo">até 1:45</span></h2>
+  <p class="fala">3 blocos server · default → <span class="box"></span><b>P7</b> senão srvintra2</p>
+  <p class="fala">barra final → <span class="box"></span><b>P8</b> /api/ chega → 404 &nbsp;·&nbsp; -B</p>
+
+  <h2>Testes no cliente <span class="tempo">até 3:30</span></h2>
+  <div class="onde">LAB-CLIENTE</div>
+<pre>curl -sI http://www.angelcorp.com.br/ | head -4
+curl -k -s https://www.angelcorp.com.br/ | head -6
+curl -sI http://srvintra2.angelcorp.com.br/ | head -3
+curl -s -u aluno:AngelCorp2026 http://srvintra2.angelcorp.com.br/ | head -6
+curl -k -s https://www.angelcorp.com.br/api/ | head -8</pre>
+  <p class="aviso"><b>→</b> 301 · site · 401 · restrita · backend</p>
+
+  <h2>Navegador <span class="tempo">até 4:00</span></h2>
+<pre>localhost:8080   →   https://localhost:8443   →   localhost:8081</pre>
+
+  <h2>Ponte (Host) <span class="tempo">até 4:45</span></h2>
+  <div class="onde">POWERSHELL</div>
+<pre>curl.exe -s -i -H "Host: srvintra2.angelcorp.com.br" http://localhost:8080/ | Select-Object -First 5
+docker logs --tail 1 lab-api</pre>
+  <p class="aviso"><b>→</b> 401 · 172.30.0.20 = Nginx · "172.30.0.100" = cliente &nbsp; <b>!</b> não clicar em /api/ no navegador</p>
+  <p class="fala"><span class="box"></span><b>P9</b> nova conexão · XFF</p>
+
+  <h2>Limite <span class="tempo">até 5:30</span></h2>
+  <div class="onde">POWERSHELL · espere 2 s entre execuções</div>
+<pre>curl.exe -k -s --parallel --parallel-immediate --parallel-max 50 --out-null -w "%{http_code}\n" --resolve www.angelcorp.com.br:8443:127.0.0.1 "https://www.angelcorp.com.br:8443/api/?n=[1-50]" | Group-Object -NoElement</pre>
+  <p class="aviso"><b>→</b> 11 / 39 &nbsp; <b>!</b> 1 curl, 50 conexões = xargs · [1-50] = seq · Group = uniq</p>
+  <p class="fala"><span class="box"></span><b>P10</b> 10 fichas · +5/s</p>
+
+  <h2>Checkpoint <span class="tempo">até 6:30</span></h2>
+  <div class="onde chave">POWERSHELL</div>
+<pre>docker exec lab-web tail -2 /var/log/nginx/www_error.log
+cat web\conf.d\.htpasswd
+docker exec lab-web nginx -T | Select-String "location /uploads" -Context 0,3</pre>
+
+  <div class="corte"><strong>✂ CORTE 2</strong> — ssl_enable=NO · pasv .30 · <code>docker compose restart ftp</code> · 2 consoles · uploads vazia · virar a folha</div>
+</section>
+
+<!-- ======================= TOMADA C ======================= -->
+<section class="pagina compacta">
+  <h1>TOMADA C <small>Bloco 5 · FTP · máx. 7:30</small></h1>
+
+  <h2>0 · Explicar <span class="tempo">até 1:00</span></h2>
+  <p class="fala">2 canais → <span class="box"></span><b>P11</b> controle + dados &nbsp;·&nbsp; ativo × passivo · background=NO · /run · init &nbsp;|&nbsp; <b>passivo antes do TLS</b></p>
+
+  <h2>1 · Texto claro <span class="tempo">até 2:15</span></h2>
+  <div class="onde">C1</div>
+<pre>tcpdump -A -nn -i any -s0 port 21</pre>
+  <div class="onde">C2</div>
+<pre>lftp -u aluno,AngelCorp2026 ftp://ftp.angelcorp.com.br -e "set net:max-retries 1; ls; bye"</pre>
+  <p class="aviso"><b>→</b> PASS · 227 → 117×256+48</p>
+
+  <h2>2 · Passivo &nbsp;<span style="font-weight:400">(VS Code: pasv = 127.0.0.1)</span> <span class="tempo">até 4:00</span></h2>
+  <div class="onde">POWERSHELL</div>
+<pre>docker compose restart ftp
+docker exec lab-ftp grep pasv_address /run/vsftpd.conf</pre>
+  <div class="onde">C1 tcpdump · C2</div>
+<pre>lftp -u aluno,AngelCorp2026 ftp://ftp.angelcorp.com.br -e "set ftp:fix-pasv-address false; set net:max-retries 1; ls; bye"</pre>
+  <p class="aviso"><b>→</b> refused · 227 (127,0,0,1) &nbsp; <b>!</b> refused ≠ 425 &nbsp; <span class="box"></span><strong>P12</strong> alcançável daqui</p>
+
+  <h2>3 · FTPS &nbsp;<span style="font-weight:400">(VS Code: pasv .30 + ssl_enable=YES)</span> <span class="tempo">até 6:15</span></h2>
+  <div class="onde">POWERSHELL</div>
+<pre>docker compose restart ftp
+openssl x509 -in ftp/certs/ftp.crt -noout -subject -ext subjectAltName</pre>
+  <p class="fala">cert = nome · force_logins · force_data · reuse=NO</p>
+  <div class="onde">C1</div>
+<pre>tcpdump -A -i any -s0 port 21</pre>
+  <div class="onde">C2</div>
+<pre>curl -v -k --ssl-reqd -u aluno:AngelCorp2026 ftp://ftp.angelcorp.com.br/
+curl -v -u aluno:AngelCorp2026 ftp://ftp.angelcorp.com.br/</pre>
+  <p class="aviso"><b>→</b> 234 + bytes · depois 530 &nbsp; <b>!</b> AUTH TLS: recusado × aceito</p>
+  <p class="fala"><span class="box"></span><b>P14</b> PASS × bytes &nbsp; <span class="box"></span><b>P13</b> 2 canais × 1 porta</p>
+
+  <h2>4 · Ciclo <span class="tempo">até 7:30</span></h2>
+  <div class="onde chave">C2</div>
+<pre>echo '&lt;h1&gt;Enviado por FTPS por NOME em DATA&lt;/h1&gt;' &gt; /tmp/enviado.html
+curl -k --ssl-reqd -T /tmp/enviado.html -u aluno:AngelCorp2026 ftp://ftp.angelcorp.com.br/uploads/enviado.html</pre>
+  <div class="onde">NAVEGADOR → https://localhost:8443/uploads/ · uploads em 2 containers: ftp + web (ro)</div>
+
+  <div class="corte"><strong>✂ CORTE 3</strong> — webcam grande · respirar · virar a folha</div>
+</section>
+
+<!-- ======================= TOMADA D ======================= -->
+<section class="pagina">
+  <h1>TOMADA D <small>Blocos 6 · 7 · máx. 3:00 · olhando para a câmera</small></h1>
+
+  <h2>B6 · Erros e decisões <span class="tempo">até 2:15</span></h2>
+  <ul class="perg" style="grid-template-columns: 1fr;">
+    <li><span class="box"></span><b>P15</b> erro mais difícil + mensagem exata</li>
+    <li><span class="box"></span>Como investigou</li>
+    <li><span class="box"></span>Como foi feito de verdade</li>
+    <li><span class="box"></span>Uma decisão própria</li>
+    <li><span class="box"></span>O que faria diferente</li>
+  </ul>
+
+  <h2>B7 · Fechamento <span class="tempo">até 3:00</span></h2>
+  <ul class="perg" style="grid-template-columns: 1fr;">
+    <li><span class="box"></span>SFTP · SCP · FTPS · FTP nunca</li>
+  </ul>
+</section>
+
+</body>
+</html>
